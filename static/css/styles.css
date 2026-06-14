@@ -1,0 +1,46 @@
+table {
+  border-collapse: collapse;
+  width: 80%;
+  margin: 20px auto;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 6px;
+  text-align: center;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+
+
+.tabla-adopciones {
+  border-collapse: collapse; 
+  width: 100%;
+  border: 1px solid black; 
+}
+
+.tabla-adopciones th,
+.tabla-adopciones td {
+  border: 1px solid black; 
+  padding: 6px; 
+  text-align: center; 
+}
+
+
+
+.tabla-listado {
+  width: 100%;
+  border-collapse: collapse; 
+}
+
+.tabla-listado th,
+.tabla-listado td {
+  border: 1px solid black; 
+  padding: 6px; 
+  text-align: center; 
+}
+
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Aviso #{{ a.id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<header>
+  <h1>Detalle del aviso #{{ a.id }}</h1>
+  <nav>
+    <a href="{{ url_for('index') }}">Inicio</a>
+    <a href="{{ url_for('listado') }}">Listado</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Información general</h2>
+    <ul>
+      <li><strong>Fecha publicación:</strong> {{ a.fecha_ingreso.strftime('%Y-%m-%d') }}</li>
+      <li><strong>Región:</strong> {{ a.comuna.region.nombre if a.comuna and a.comuna.region }}</li>
+      <li><strong>Comuna:</strong> {{ a.comuna.nombre if a.comuna }}</li>
+      <li><strong>Sector:</strong> {{ a.sector or '-' }}</li>
+      <li><strong>Tipo:</strong> {{ 'Gato' if a.tipo=='gato' else 'Perro' }}</li>
+      <li><strong>Cantidad:</strong> {{ a.cantidad }}</li>
+      <li><strong>Edad:</strong> {{ a.edad }} {{ 'años' if a.unidad_medida=='a' else 'meses' }}</li>
+      <li><strong>Fecha entrega:</strong> {{ a.fecha_entrega.strftime('%Y-%m-%d') }}</li>
+      <li><strong>Descripción:</strong> {{ a.descripcion or '—' }}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Contacto</h2>
+    <ul>
+      <li><strong>Nombre:</strong> {{ a.nombre }}</li>
+      <li><strong>Email:</strong> {{ a.email }}</li>
+      <li><strong>Celular:</strong> {{ a.celular or '—' }}</li>
+      {% if a.contactos %}
+        <li><strong>Medios:</strong>
+          <ul>
+            {% for c in a.contactos %}
+              <li>{{ c.nombre }}: {{ c.identificador }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endif %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Fotos</h2>
+    {% if a.fotos %}
+      <div class="galeria">
+        {% for f in a.fotos %}
+          <img src="{{ url_for('uploaded_file',
+                               filename=(f.ruta_archivo ~ '/' if f.ruta_archivo and f.ruta_archivo not in ('.','./') else '') ~ f.nombre_archivo) }}"
+               alt="Foto aviso {{ a.id }}" width="180">
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Sin fotos.</p>
+    {% endif %}
+  </section>
+</main>
+</body>
+</html>
